@@ -370,11 +370,6 @@ textarea.field { min-height: 180px; resize: vertical; font-family: ui-monospace,
 .ready-banner svg { width: 20px; height: 20px; color: var(--gold); }
 
 /* ---------------------------------------------------------------- onboarding */
-.gift-note {
-  display: inline-block; margin-top: 18px; padding: 7px 16px; border-radius: 999px;
-  background: var(--gold-grad); color: var(--accent-text); font-family: var(--font-display); font-size: 19px; letter-spacing: 0.04em;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.45) inset, 0 6px 16px rgb(0 0 0 / 0.4);
-}
 .onboard-foot {
   position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 24px calc(var(--safe-bottom) + 12px);
   background: linear-gradient(180deg, rgb(42 6 16 / 0.85), rgb(26 3 9 / 0.97)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -399,3 +394,162 @@ button.section-title { background: none; }
 .section-title { flex-wrap: wrap; row-gap: 8px; }
 .section-title > .row { margin-left: auto; }
 .mark.have { background: var(--gold-grad); color: var(--accent-text); border-color: #f6e3a1; }
+
+/* ================================================================ birthday intro (ui/Intro.tsx) */
+.app.intro { --bar-h: 0px; }
+
+/* Elements play their entrance after --d. */
+.reveal { animation: reveal 0.9s var(--d, 0s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } }
+
+.intro-page {
+  position: absolute; left: 0; right: 0; top: var(--safe-top); bottom: var(--safe-bottom);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.intro-copy { position: relative; z-index: 1; padding: calc(var(--frame-y) + 7vh) var(--frame-x) 0; text-align: center; }
+.intro-hi { font-family: var(--font-display); font-size: 34px; color: var(--text); letter-spacing: 0.02em; }
+.intro-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(50px, 15vw, 70px); line-height: 1.02; margin-top: 8px; }
+/* Each word carries its own gold, with a highlight that sweeps across now and then. */
+.intro-title .word {
+  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, transparent 42%, rgb(255 249 225 / 0.95) 50%, transparent 58%), var(--gold-text-grad);
+  background-size: 250% 100%, 100% 100%; background-repeat: no-repeat; background-position: 100% 0, 0 0;
+  filter: drop-shadow(0 3px 10px rgb(0 0 0 / 0.45));
+  animation: reveal 1s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both, shine 5s calc(var(--d) + 1.2s) ease-in-out infinite;
+}
+@keyframes shine { 0%, 55% { background-position: 100% 0, 0 0; } 100% { background-position: 0% 0, 0 0; } }
+.intro-title.brand { font-size: clamp(54px, 17vw, 76px); margin-top: 2px; }
+
+.flourish { display: flex; align-items: center; justify-content: center; gap: 12px; width: 72%; margin: 20px auto 0; }
+.flourish i { flex: 1; height: 1px; animation: draw 0.9s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.flourish i:first-child { background: linear-gradient(90deg, transparent, var(--gold)); transform-origin: right; }
+.flourish i:last-child { background: linear-gradient(90deg, var(--gold), transparent); transform-origin: left; }
+.flourish b { width: 8px; height: 8px; background: var(--gold-grad); transform: rotate(45deg); animation: diamond 0.6s var(--d) both; }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes diamond { from { transform: rotate(-135deg) scale(0); } }
+
+/* Gold four-point stars twinkling in the upper part of the page. */
+.sparkles { position: absolute; inset: 0 0 35% 0; pointer-events: none; }
+.sparkles i {
+  position: absolute; background: var(--gold-bright); opacity: 0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 50% { opacity: 0.85; transform: scale(1) rotate(45deg); } }
+
+/* His photo sits in the bottom-left corner, under the gold edge, and rises in. */
+.intro-photo {
+  position: absolute; left: 0; bottom: 0; z-index: 1;
+  width: min(58%, calc(100% - 165px), 320px); height: auto; aspect-ratio: 960 / 1190; max-height: 56%;
+  object-fit: contain; object-position: left bottom;
+  filter: drop-shadow(0 0 22px rgb(243 220 149 / 0.25));
+  animation: photo-in 1.2s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes photo-in { from { opacity: 0; transform: translate(-28px, 48px) scale(0.96); } }
+.intro-next { position: absolute; z-index: 2; right: var(--frame-x); bottom: calc(var(--frame-y) + 24px); padding: 0 16px 0 22px; }
+
+.intro-lead { margin-top: 22px; font-size: 19px; color: var(--muted); font-style: italic; }
+.intro-features { list-style: none; margin: 20px auto 0; padding: 0; display: flex; flex-direction: column; gap: 14px; max-width: 330px; text-align: left; }
+.intro-features li { display: flex; align-items: center; gap: 16px; font-size: 19px; color: var(--text); }
+.feature-badge {
+  width: 48px; height: 48px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--gold-bright); border: 1px solid var(--gold-line);
+  background: radial-gradient(circle at 35% 28%, rgb(217 180 90 / 0.2), transparent 62%), var(--inset);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35) inset;
+}
+.feature-badge svg { width: 24px; height: 24px; }
+.intro-foot { margin-top: auto; position: relative; z-index: 1; padding: 20px var(--frame-x) calc(var(--frame-y) + 18px); }
+
+/* The checklist rises in as the champagne drains away. */
+.app.onboarding .screen { animation: setup-in 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.app.onboarding .onboard-foot { animation: foot-in 0.8s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes setup-in { from { opacity: 0; transform: translateY(60px); } }
+@keyframes foot-in { from { transform: translateY(100%); } }
+
+/* ---------------------------------------------------------------- transitions */
+.fx { position: fixed; inset: 0; z-index: 70; overflow: hidden; }
+
+/* 1. Velvet curtains close, a gold seal shows, and they part on the welcome page. */
+.curtain-panel {
+  position: absolute; top: 0; bottom: 0; width: 51%;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.06) 7%, rgb(255 210 210 / 0.08) 11%, rgb(0 0 0 / 0.12) 16%, rgb(0 0 0 / 0.42) 20%),
+    linear-gradient(180deg, #82172c 0%, #5c0e20 55%, #300612 100%);
+  box-shadow: 0 0 40px rgb(0 0 0 / 0.65);
+  animation: 1.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.curtain-panel::after { /* gold fringe along the hem */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 20px;
+  background: linear-gradient(var(--gold-deep), var(--gold)) top / 100% 4px no-repeat, repeating-linear-gradient(90deg, var(--gold) 0 2px, transparent 2px 5px);
+}
+.curtain-panel.l { left: 0; border-right: 3px solid var(--gold); animation-name: curtain-l; }
+.curtain-panel.r { right: 0; border-left: 3px solid var(--gold); animation-name: curtain-r; }
+@keyframes curtain-l { 0% { transform: translateX(-102%); } 36%, 52% { transform: translateX(0); } 100% { transform: translateX(-102%); } }
+@keyframes curtain-r { 0% { transform: translateX(102%); } 36%, 52% { transform: translateX(0); } 100% { transform: translateX(102%); } }
+.curtain-seal {
+  position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #3d0a17;
+  background: var(--gold-grad); border: 2px solid #f6e3a1; box-shadow: 0 0 0 5px rgb(61 10 23 / 0.6), 0 10px 30px rgb(0 0 0 / 0.6);
+  animation: seal 1.75s cubic-bezier(0.3, 0, 0.3, 1.3) both;
+}
+.curtain-seal svg { width: 42px; height: 42px; }
+@keyframes seal { 0%, 30% { opacity: 0; transform: scale(0) rotate(-120deg); } 40%, 50% { opacity: 1; transform: scale(1) rotate(0); } 60%, 100% { opacity: 0; transform: scale(0.5); } }
+
+/* 2. Champagne fills the screen from the bottom, bubbling, and drains away upward. */
+.pour-liquid {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #f6e3a1 0%, #e3bf63 30%, #c99a3a 70%, #9c7426 100%);
+  animation: pour 1.9s cubic-bezier(0.55, 0, 0.45, 1) both;
+}
+.pour-liquid::before, .pour-liquid::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 30px;
+  background-repeat: repeat-x; background-size: 140px 30px; animation: wave 0.8s linear infinite;
+}
+.pour-liquid::before { bottom: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q35 0 70 15 T140 15 V30 H0Z' fill='%23fbefc6'/%3E%3C/svg%3E"); }
+.pour-liquid::after { top: 100%; transform: scaleY(-1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q35 0 70 15 T140 15 V30 H0Z' fill='%239c7426'/%3E%3C/svg%3E"); }
+@keyframes wave { to { background-position-x: 140px; } }
+@keyframes pour { 0% { transform: translateY(calc(100% + 32px)); } 44%, 52% { transform: translateY(0); } 100% { transform: translateY(calc(-100% - 32px)); } }
+.pour-liquid i {
+  position: absolute; bottom: 4%; border-radius: 50%;
+  border: 1px solid rgb(255 250 230 / 0.85); background: rgb(255 250 230 / 0.25);
+  animation: bubble 1.4s ease-in infinite both;
+}
+@keyframes bubble { from { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } to { opacity: 0; transform: translate(6px, -80vh); } }
+
+/* 3. A gold iris opens from the button he tapped, two glasses clink, then it fades onto the app. */
+.cheers {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #3d0a17;
+  background: radial-gradient(circle at 50% 42%, #fbecb8 0%, #e6c36a 40%, #b88a32 82%, #8f6a22 100%);
+  clip-path: circle(0px at var(--x) var(--y));
+  animation: iris 0.8s cubic-bezier(0.7, 0, 0.25, 1) forwards;
+}
+@keyframes iris { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+.cheers.out { clip-path: none; animation: cheers-out 0.7s ease-in forwards; }
+@keyframes cheers-out { to { opacity: 0; transform: scale(1.04); } }
+.cheers-text { font-family: var(--font-display); font-size: 46px; letter-spacing: 0.02em; animation: reveal 0.8s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.clink { display: flex; align-items: flex-start; }
+.clink .glass { width: 92px; height: 92px; transform-origin: 50% 100%; animation: 1s 0.4s cubic-bezier(0.5, 0, 0.3, 1.4) both; }
+.clink .glass svg { width: 100%; height: 100%; }
+.clink .glass.l { animation-name: clink-l; }
+.clink .glass.r { animation-name: clink-r; }
+@keyframes clink-l { from { opacity: 0; transform: translateX(-44px) rotate(-30deg); } 60% { opacity: 1; transform: translateX(10px) rotate(16deg); } to { transform: translateX(6px) rotate(12deg); } }
+@keyframes clink-r { from { opacity: 0; transform: translateX(44px) rotate(30deg); } 60% { opacity: 1; transform: translateX(-10px) rotate(-16deg); } to { transform: translateX(-6px) rotate(-12deg); } }
+.clink .spark {
+  width: 36px; height: 36px; margin: -8px -16px 0; position: relative; z-index: 1; background: #fffaf0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: burst 0.7s 0.95s ease-out both;
+}
+@keyframes burst { from { opacity: 1; transform: scale(0) rotate(0); } 50% { opacity: 1; } to { opacity: 0; transform: scale(1.8) rotate(90deg); } }
+
+/* The app rises in behind the fading toast. */
+.app.entered .screen { animation: app-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.app.entered .tabbar { animation: bar-in 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes app-in { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
+@keyframes bar-in { from { transform: translateY(100%); } }
+
+/* Phones set to reduce motion get the pages without the movement (the transitions are skipped in Intro.tsx). */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .intro-title .word, .intro-photo, .flourish i, .flourish b,
+  .app.onboarding .screen, .app.onboarding .onboard-foot, .app.entered .screen, .app.entered .tabbar { animation: none; }
+  .sparkles { display: none; }
+}

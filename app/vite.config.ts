@@ -35,7 +35,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,woff,otf,ttf}'],
-        globIgnores: ['data/**'],
+        globIgnores: ['data/**', 'elements/IMG_*', 'elements/vecteezy_*', 'fonts/*Demo*'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [

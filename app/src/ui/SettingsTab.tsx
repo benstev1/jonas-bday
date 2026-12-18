@@ -140,6 +140,7 @@ export function SettingsTab({ notify }: { notify: (msg: string) => void }) {
         <div>{isStandalone() ? 'Installed on your Home Screen.' : 'Tip: in Safari, tap Share, then Add to Home Screen to install.'}</div>
         <div style={{ marginTop: 6 }}>Recipes are from Difford's Guide via a public dataset, for personal use. Strength and diet labels are estimates. Please drink responsibly.</div>
       </div>
+      <button className="btn block" style={{ marginTop: 16 }} onClick={() => void saveSettings({ onboarded: false })}>Replay the birthday intro</button>
 
       {editingStaples && (
         <IngredientPicker
