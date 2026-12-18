@@ -543,19 +543,19 @@ button.section-title { background: none; }
 .cheers.out { clip-path: none; animation: cheers-out 0.7s ease-in forwards; }
 @keyframes cheers-out { to { opacity: 0; transform: scale(1.04); } }
 .cheers-text {
-  position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 10vh); text-align: center;
+  position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 15vh); text-align: center;
   font-family: var(--font-display); font-size: 50px; letter-spacing: 0.02em;
   animation: reveal 0.8s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 /* He rises in from the bottom raising his glass; a star glints on the glass as it "clinks". */
 .cheers-photo {
-  position: absolute; left: 50%; bottom: 0; height: min(64vh, 600px); aspect-ratio: 689 / 1390;
+  position: absolute; left: 50%; bottom: 0; height: min(67vh, 620px); aspect-ratio: 689 / 1390;
   transform: translateX(-50%); animation: cheers-rise 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .cheers-photo img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 12px 30px rgb(61 10 23 / 0.45)); }
 @keyframes cheers-rise { from { opacity: 0; transform: translate(-50%, 80px); } }
 .cheers-photo .spark {
-  position: absolute; left: 48%; top: 24%; width: 46px; height: 46px; margin: -23px 0 0 -23px; background: #fffaf0;
+  position: absolute; left: 55%; top: 26.5%; width: 34px; height: 34px; margin: -17px 0 0 -17px; background: #fffaf0;
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
   animation: burst 0.8s 1.15s ease-out both;
 }
@@ -579,7 +579,6 @@ button.section-title { background: none; }
 .setup-photo {
   float: right; width: 44%; max-width: 210px; height: auto; aspect-ratio: 600 / 614; margin: -4px -6px 8px 12px;
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 97%); mask-image: linear-gradient(to bottom, #000 60%, transparent 97%);
-  filter: drop-shadow(0 0 18px rgb(243 220 149 / 0.2));
   animation: reveal 1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
