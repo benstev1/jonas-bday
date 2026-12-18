@@ -1,0 +1,198 @@
+# Near-miss rules. Names must match data/taxonomy/ingredients.txt.
+#
+#   missing <- use [+ use2] | quality | note     swap: use this instead
+#   missing <= use [+ use2] | quality | note     make: prepare it from these
+#
+# Quality is "good" (most people won't notice) or "ok" (works, changes the
+# drink). Rules are one-directional and are not chained, so write make rules
+# in terms of things people actually keep. Water and ice are staples.
+
+# --- make it yourself
+simple syrup <= sugar + water | good | Stir equal parts sugar and hot water until dissolved. Keeps 2 weeks in the fridge.
+simple syrup <= brown sugar + water | ok | Equal parts brown sugar and hot water. Richer, a little caramel.
+demerara syrup <= brown sugar + water | good | 2 parts brown sugar to 1 part hot water, stir until dissolved.
+honey syrup <= honey + water | good | 3 parts honey to 1 part warm water, stir until smooth.
+saline solution <= salt + water | good | 1 part salt to 4 parts water. Or just a tiny pinch of salt in the drink.
+grenadine <= pomegranate juice + sugar | good | Equal parts pomegranate juice and sugar, warm and stir until dissolved.
+ginger syrup <= fresh ginger + sugar + water | good | Simmer a thumb of sliced ginger in a cup of simple syrup for 10 minutes, then strain.
+cinnamon syrup <= cinnamon + sugar + water | good | Simmer a cinnamon stick in a cup of simple syrup for 10 minutes.
+vanilla syrup <= vanilla extract + sugar + water | ok | A few drops of vanilla extract in a cup of simple syrup.
+raspberry syrup <= raspberries + sugar + water | good | Muddle a handful of raspberries into a cup of simple syrup, rest 30 minutes, strain.
+lime cordial <= lime juice + sugar + water | ok | Equal parts lime juice and simple syrup.
+espresso <= cold brew coffee | ok | Use cold brew concentrate.
+
+# --- citrus
+lime juice <- lemon juice | ok | Works in most sours; a little softer.
+lemon juice <- lime juice | ok | Works in most sours; a little sharper.
+blood orange juice <- orange juice | good
+clementine juice <- orange juice | good
+grapefruit soda <- grapefruit juice + soda water | good | Half grapefruit juice, half soda water, plus a little syrup.
+lemon-lime soda <- lemonade | ok
+lemonade <- lemon juice + sugar + soda water | ok | Lemon juice, simple syrup and soda water, to taste.
+
+# --- whiskey
+rye whiskey <- bourbon | good | Rounder and a little sweeter.
+bourbon <- rye whiskey | good | Spicier and drier.
+rye whiskey <- canadian whisky | ok
+canadian whisky <- rye whiskey | good
+irish whiskey <- bourbon | ok | Bigger and sweeter.
+irish whiskey <- scotch | ok
+scotch <- irish whiskey | ok | Lighter, no smoke.
+scotch <- bourbon | ok | Sweeter, no smoke.
+peated scotch <- scotch | ok | Loses the smoke.
+single malt scotch <- scotch | good
+japanese whisky <- scotch | good
+whiskey <- bourbon | good
+
+# --- rum and cane
+white rum <- aged rum | ok | Richer and darker.
+white rum <- rhum agricole | ok | Grassier.
+white rum <- cachaça | ok | Grassier and funkier.
+aged rum <- white rum | ok | Lighter.
+aged rum <- dark rum | ok | Heavier.
+aged rum <- jamaican rum | good
+dark rum <- aged rum | good
+dark rum <- jamaican rum | good
+jamaican rum <- aged rum | ok | Less funk.
+jamaican rum <- dark rum | ok
+navy rum <- dark rum | ok | Not as strong.
+navy rum <- jamaican rum | ok
+overproof rum <- white rum | ok | Much less strong.
+rhum agricole <- white rum | ok | Less grassy.
+cachaça <- white rum | ok | Less grassy.
+cachaça <- rhum agricole | good
+spiced rum <- aged rum | ok | Add a pinch of cinnamon if you like.
+pineapple rum <- aged rum | ok
+
+# --- agave
+mezcal <- tequila | ok | Loses the smoke.
+tequila <- mezcal | ok | Much smokier.
+
+# --- gin and vodka
+old tom gin <- gin + simple syrup | good | Add a barspoon of simple syrup per drink.
+genever <- gin | ok | Lighter, less malty.
+sloe gin <- gin + crème de cassis | ok
+citrus vodka <- vodka + lemon | ok | Add a lemon twist.
+vanilla vodka <- vodka + vanilla syrup | ok
+
+# --- brandy
+cognac <- brandy | good
+cognac <- armagnac | good
+armagnac <- cognac | good
+brandy <- cognac | good
+calvados <- applejack | good
+applejack <- calvados | good
+pisco <- brandy | ok
+pisco <- grappa | ok
+
+# --- orange liqueurs
+Cointreau <- triple sec | good
+triple sec <- orange curaçao | good
+orange curaçao <- triple sec | good
+triple sec <- Grand Marnier | ok | Heavier, cognac based.
+Grand Marnier <- triple sec | ok | Lighter.
+Grand Marnier <- orange curaçao | ok
+blue curaçao <- triple sec | good | Same flavor, just not blue.
+Mandarine Napoléon <- triple sec | ok
+
+# --- other liqueurs
+maraschino liqueur <- cherry liqueur | ok | Sweeter, more cherry.
+cherry liqueur <- maraschino liqueur | ok | Drier, more nutty.
+raspberry liqueur <- blackberry liqueur | ok
+raspberry liqueur <- crème de cassis | ok
+blackberry liqueur <- crème de cassis | ok
+blackberry liqueur <- raspberry liqueur | ok
+crème de cassis <- blackberry liqueur | ok
+white crème de cacao <- dark crème de cacao | good | Same flavor, darker color.
+dark crème de cacao <- white crème de cacao | good
+green crème de menthe <- white crème de menthe | good | Same flavor, not green.
+white crème de menthe <- green crème de menthe | good | Same flavor, colors the drink green.
+green Chartreuse <- yellow Chartreuse | ok | Sweeter and milder.
+yellow Chartreuse <- green Chartreuse | ok | Stronger and more herbal.
+yellow Chartreuse <- Strega | ok
+Bénédictine <- Drambuie | ok
+Drambuie <- Bénédictine | ok
+absinthe <- pastis | ok | Sweeter; fine for a rinse.
+pastis <- absinthe | ok | Stronger; use a little less.
+sambuca <- pastis | ok
+coffee liqueur <- espresso + simple syrup | ok | Equal parts espresso and syrup; no alcohol.
+amaretto <- orgeat | ok | No alcohol, similar almond flavor.
+peach liqueur <- apricot liqueur | ok
+apricot liqueur <- peach liqueur | ok
+elderflower liqueur <- elderflower cordial | ok | No alcohol; use a little less.
+falernum <- allspice dram + lime | ok
+honey liqueur <- honey syrup | ok
+Galliano <- Strega | ok
+
+# --- bitter and aperitif
+Campari <- Aperol | ok | Lighter and sweeter.
+Aperol <- Campari | ok | More bitter.
+Montenegro <- Amaro Nonino | ok
+Amaro Nonino <- Montenegro | ok
+Amaro Nonino <- Averna | ok
+Averna <- Ramazzotti | good
+Ramazzotti <- Averna | good
+Averna <- Montenegro | ok
+Cynar <- Averna | ok
+Fernet-Branca <- amaro | ok | Much less minty and bitter.
+Amer Picon <- amaro + orange liqueur | ok
+Suze <- Campari | ok | Redder and sweeter.
+
+# --- vermouth and aromatized wine
+sweet vermouth <- Carpano Antica | good
+sweet vermouth <- Punt e Mes | ok
+Carpano Antica <- sweet vermouth | good
+Punt e Mes <- sweet vermouth + Campari | ok | Add a dash of Campari.
+dry vermouth <- bianco vermouth | ok | Sweeter.
+dry vermouth <- Lillet Blanc | ok
+bianco vermouth <- dry vermouth + simple syrup | ok | Add a little syrup.
+bianco vermouth <- Lillet Blanc | ok
+Lillet Blanc <- Cocchi Americano | good
+Cocchi Americano <- Lillet Blanc | good
+Lillet Blanc <- bianco vermouth | ok
+Dubonnet <- sweet vermouth | ok
+Byrrh <- sweet vermouth | ok
+
+# --- wine, sherry, port
+champagne <- prosecco | good
+champagne <- cava | good
+prosecco <- champagne | good
+prosecco <- cava | good
+cava <- champagne | good
+cava <- prosecco | good
+fino sherry <- amontillado sherry | ok
+amontillado sherry <- fino sherry | ok
+amontillado sherry <- oloroso sherry | ok
+oloroso sherry <- amontillado sherry | ok
+tawny port <- ruby port | ok
+ruby port <- tawny port | ok
+
+# --- bitters
+Peychaud's bitters <- aromatic bitters | ok | Spicier, less anise.
+aromatic bitters <- Peychaud's bitters | ok
+orange bitters <- aromatic bitters | ok | Add an orange twist.
+chocolate bitters <- aromatic bitters | ok
+grapefruit bitters <- orange bitters | ok
+lemon bitters <- orange bitters | ok
+
+# --- syrups and sweeteners
+simple syrup <- agave syrup | ok | Earthier; use a little less.
+simple syrup <- honey syrup | ok
+agave syrup <- simple syrup | ok
+agave syrup <- honey syrup | ok
+honey syrup <- agave syrup | ok
+demerara syrup <- simple syrup | ok | Lighter.
+demerara syrup <- maple syrup | ok
+maple syrup <- demerara syrup | ok
+grenadine <- raspberry syrup | ok
+cream of coconut <- coconut milk + simple syrup | ok | Thinner.
+orgeat <- amaretto + simple syrup | ok
+
+# --- mixers, dairy, eggs
+ginger beer <- ginger ale | ok | Milder.
+ginger ale <- ginger beer | ok | Spicier.
+soda water <- tonic water | ok | Adds bitterness and sweetness.
+cream <- milk | ok | Thinner.
+milk <- cream + water | good
+egg white <- aquafaba | good | ¾ oz (22 ml) per egg white. Vegan.
+greek yogurt <- cream | ok

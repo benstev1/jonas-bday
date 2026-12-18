@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Raw downloaded datasets (re-download with the commands in README)
+data/raw/
+data/reports/

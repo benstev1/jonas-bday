@@ -1,0 +1,165 @@
+# Well-known drinks, used to rank classics above obscure riffs.
+# One name per line; matched against drink titles with "(…)" and a trailing
+# "cocktail" removed. Strong = IBA official list and household names.
+@ strong
+Alexander
+Americano
+Aperol Spritz
+Aviation
+Bee's Knees
+Bellini
+Between the Sheets
+Black Russian
+Bloody Mary
+Boulevardier
+Bramble
+Brandy Alexander
+Caipirinha
+Champagne Cocktail
+Clover Club
+Corpse Reviver No.2
+Cosmopolitan
+Cuba Libre
+Daiquiri
+Dark 'N' Stormy
+Dry Martini
+Espresso Martini
+French 75
+French Martini
+Gimlet
+Gin & Tonic
+Gin Fizz
+Gin Sour
+Hanky Panky
+Hemingway Daiquiri
+Hot Toddy
+Irish Coffee
+Jungle Bird
+Kir
+Kir Royale
+Last Word
+Long Island Iced Tea
+Mai Tai
+Manhattan
+Margarita
+Martinez
+Mary Pickford
+Mimosa
+Mint Julep
+Mojito
+Moscow Mule
+Negroni
+Old Fashioned
+Paloma
+Paper Plane
+Penicillin
+Piña Colada
+Pisco Sour
+Planter's Punch
+Ramos Gin Fizz
+Rob Roy
+Rusty Nail
+Sazerac
+Screwdriver
+Sea Breeze
+Sex on the Beach
+Sidecar
+Singapore Sling
+Southside
+Spritz
+Stinger
+Tequila Sunrise
+Tom Collins
+Tommy's Margarita
+Vesper
+Vieux Carré
+Whiskey Sour
+White Lady
+White Russian
+Zombie
+@ medium
+Amaretto Sour
+Bacardi Cocktail
+Bijou
+Blood and Sand
+Bobby Burns
+Bronx
+Brooklyn
+Brown Derby
+Caipiroska
+Casino
+Charlie Chaplin
+Cuban Manhattan
+El Diablo
+El Presidente
+Fernandito
+Fish House Punch
+Fog Cutter
+Fuzzy Navel
+Garibaldi
+Gibson
+Gin Basil Smash
+Godfather
+Godmother
+Gold Rush
+Grasshopper
+Greyhound
+Harvey Wallbanger
+Horse's Neck
+Hugo
+Hurricane
+Jack Rose
+John Collins
+Kamikaze
+Lemon Drop
+Mezcal Negroni
+Michelada
+Mudslide
+Naked and Famous
+New York Sour
+Oaxaca Old Fashioned
+Old Cuban
+Painkiller
+Pegu Club
+Pimm's Cup
+Porn Star Martini
+Pornstar Martini
+Queen's Park Swizzle
+Rum Punch
+Salty Dog
+Saturn
+Scofflaw
+Sherry Cobbler
+Spicy Margarita
+Toronto
+Trinidad Sour
+Tuxedo
+Twentieth Century
+Ward Eight
+Whiskey Smash
+Yellow Bird
+Hot Buttered Rum
+Navy Grog
+Scorpion
+Rum Old Fashioned
+Bourbon Smash
+Blue Lagoon
+Blue Hawaiian
+Lynchburg Lemonade
+Sangria
+Eggnog
+Tom and Jerry
+B-52
+Mind Eraser
+Appletini
+Apple Martini
+Dirty Martini
+Gin Rickey
+Lime Rickey
+Cherry Bounce
+Sloe Gin Fizz
+Corpse Reviver
+Earl Grey MarTEAni
+Pink Gin
+Bramble
+Clover Leaf

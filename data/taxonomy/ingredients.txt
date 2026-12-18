@@ -1,0 +1,282 @@
+# Bar ingredient taxonomy (hand-curated source of truth).
+#
+# Compiled by `npm run data` (tools/build-data.ts) together with the drink
+# dataset. Dataset ingredients that match nothing here are added automatically
+# as their own entries, so every drink maps; curate here to merge brands and
+# variants into one ingredient.
+#
+# Line format:
+#   name [< parent] | alias; alias | flags | yields: a; b
+#
+#   < parent   Owning this also satisfies drinks that ask for the parent
+#              ("bourbon < whiskey"). Never the other way round.
+#   aliases    Brand names and other spellings, matched as whole phrases
+#              inside the dataset's ingredient text.
+#   flags      staple       assumed owned by default
+#              suggest      offered as a staple in Settings
+#              base:<x>     base spirit for filters (gin vodka rum agave whiskey brandy other)
+#              abv:<n>      typical strength, for strength estimates
+#              bottle       buying it means buying a bottle
+#              perishable   listed first in "ran out of anything?"
+#              +flag/-flag  diet flags: alcohol dairy egg nuts honey gluten
+#   yields     Owning this also counts as owning these (a lime gives lime juice).
+#
+# Section header:  @ key | Label | default flags
+
+@ spirits | Spirits | bottle +alcohol abv:40
+gin | dry gin; london dry gin; london gin; plymouth gin; rutte dry gin; rutte gin; tanqueray; beefeater; bombay sapphire; hendrick's; caorunn gin; gordon's; sipsmith; monkey 47; pink gin; distilled gin; navy strength gin | base:gin
+old tom gin < gin | old tom | base:gin
+sloe gin | sloe gin liqueur | base:gin abv:26
+genever | jenever; old simon genever; rutte old simon genever; oude genever; jonge genever | base:gin
+vodka | ketel one; ketel one vodka; absolut; grey goose; smirnoff; belvedere; stolichnaya; tito's; potato vodka; wheat vodka | base:vodka
+citrus vodka | citron vodka; citroen vodka; lemon vodka; ketel one citroen; absolut citron | base:vodka
+vanilla vodka | vanilia vodka; absolut vanilia | base:vodka
+rum | | base:rum
+white rum < rum | light rum; silver rum; blanco rum; bacardi; bacardi carta blanca; carta blanca; havana club; havana club year old; havana club anejo blanco; havana club especial; plantation stars; flor de cana extra dry; charcoal filtered rum; cuban rum; puerto rican rum; superior rum; white charcoal filtered year old light rum | base:rum
+aged rum < rum | amber rum; gold rum; golden rum; anejo rum; bacardi year old; bacardi gold; reserva rum; demerara rum; el dorado; appleton estate reserve blend | base:rum
+dark rum < rum | black rum; blackstrap rum; dark black blackstrap rum; goslings black seal; goslings; myers's; bacardi carta negra | base:rum
+jamaican rum < rum | jamaica rum; appleton; appleton estate; smith & cross; pot still rum | base:rum
+navy rum < rum | navy strength rum; pusser's; pusser's british navy rum | base:rum abv:54
+overproof rum < rum | wray & nephew; white overproof rum; overproof rum; plantation overproof; rum fire | base:rum abv:63
+spiced rum | sailor jerry; kraken; black spiced rum; bacardi spiced; captain morgan | base:rum abv:35
+rhum agricole < rum | agricole; rhum blanc agricole; rhum agricole blanc; martinique rum; martinique v s o p rum; rhum vieux; martinique agricole rhum vieux; clement | base:rum
+cachaça | cachaca; novo fogo; leblon | base:rum
+pineapple rum | | base:rum
+tequila | blanco tequila; silver tequila; tequila blanco; patron silver; patron silver blanco tequila; reposado tequila; tequila reposado; patron reposado; anejo tequila; el jimador; arette; 100 agave tequila | base:agave
+mezcal | del maguey; del maguey vida; montelobos; joven mezcal | base:agave
+whiskey | whisky; tennessee whiskey; jack daniel's; jack daniel's tennessee whiskey; daddy rack; horse with no name; blended whiskey; american whiskey | base:whiskey
+bourbon < whiskey | bourbon whiskey; kentucky straight bourbon; kentucky straight bourbon whiskey; wild turkey; bulleit; maker's mark; woodford reserve; buffalo trace; four roses; elijah craig; evan williams | base:whiskey
+rye whiskey < whiskey | rye; straight rye; straight rye whiskey; rittenhouse; rye whisky; jack daniel's rye; bottled in bond rye | base:whiskey
+scotch < whiskey | scotch whisky; blended scotch; blended scotch whisky; dewar's; johnnie walker; famous grouse; monkey shoulder; chivas | base:whiskey
+peated scotch < scotch | islay; islay scotch; islay single malt; islay single malt scotch whisky; peated scotch whisky; laphroaig; ardbeg; lagavulin; talisker | base:whiskey
+single malt scotch < scotch | single malt; speyside; highland malt; glenfiddich; glenlivet; macallan | base:whiskey
+irish whiskey < whiskey | jameson; jameson irish whiskey; bushmills; tullamore; single pot still irish whiskey; redbreast | base:whiskey
+japanese whisky < whiskey | japanese blended whisky; suntory; nikka | base:whiskey
+canadian whisky < whiskey | canadian blended whisky; canadian rye whisky; crown royal | base:whiskey
+brandy | spanish brandy; italian brandy; grape brandy; brandy de jerez | base:brandy
+cognac < brandy | remy martin; remy martin cognac; hennessy; courvoisier; pierre ferrand; vs cognac; vsop cognac | base:brandy
+armagnac < brandy | armagnac brandy | base:brandy
+apple brandy | | base:brandy
+calvados < apple brandy | avallen; avallen calvados; pays d'auge; calvados boulard; calvados & straight applejacks | base:brandy
+applejack < apple brandy | applejack brandy; laird's; applejack brandy bottled in bond | base:brandy
+pisco | barsol; barsol mosto verde italia pisco; pisco quebranta; pisco italia; mosto verde | base:brandy
+grappa | grappa di moscato; tosolini grappa | base:brandy
+kirsch | kirschwasser; kirsch eau de vie; kirschwasser eau de vie | base:brandy
+poire williams | poire william; poire william eau de vie; pear eau de vie; williams pear brandy | base:brandy
+absinthe | absinthe verte; la fee; la fee parisienne; la fee parisienne absinthe; pernod absinthe; st george absinthe | base:other abv:60
+aquavit | akvavit; akvavit aquavit | base:other
+
+@ liqueurs | Liqueurs & amari | bottle +alcohol abv:25
+orange liqueur | | abv:35
+triple sec < orange liqueur | de kuyper triple sec; triple sec liqueur; combier; patron citronge; citronge | abv:40
+Cointreau < triple sec | cointreau triple sec liqueur; cointreau liqueur | abv:40
+Grand Marnier < orange liqueur | grand marnier liqueur; cognac orange liqueur; grand marnier cuvee | abv:40
+orange curaçao < orange liqueur | orange curacao; orange curacao liqueur; curacao; pierre ferrand orange curacao; pierre ferrand dry curacao; dry curacao | abv:40
+blue curaçao | blue curacao; blue curacao liqueur; de kuyper blue curacao | abv:25
+Mandarine Napoléon | mandarine napoleon; mandarine napoleon liqueur; mandarin liqueur
+maraschino liqueur | maraschino; luxardo maraschino; luxardo maraschino liqueur | abv:32
+cherry liqueur | cherry heering; heering; cherry brandy liqueur; cherry brandy; giffard cherry brandy liqueur; luxardo sangue morlacco | abv:24
+apricot liqueur | apricot brandy liqueur; apricot brandy; de kuyper apricot brandy; de kuyper apricot brandy liqueur; abricot liqueur | abv:24
+peach liqueur | peach schnapps; peachtree; peachtree peach schnapps; archers; archers peach schnapps; creme de peche; creme de peche de vigne; giffard creme de peche de vigne liqueur; peach schnapps liqueur | abv:20
+raspberry liqueur | creme de framboise; giffard creme de framboise; framboise de ronce; giffard framboise de ronce; chambord; chambord liqueur; black raspberry liqueur | abv:18
+blackberry liqueur | creme de mure; giffard creme de mure; giffard creme de mure liqueur | abv:16
+crème de cassis | cassis; creme de cassis; creme de cassis liqueur; noir de bourgogne cassis; giffard noir de bourgogne cassis; blackcurrant liqueur | abv:16
+elderflower liqueur | st germain; st germain elderflower liqueur | abv:20
+coffee liqueur | kahlua; kahlua coffee liqueur; tia maria; tia maria liqueur; mr black; mr black coffee liqueur | abv:20
+amaretto | disaronno; disaronno amaretto; amaretto liqueur; amaretto veneziano | abv:28 +nuts
+hazelnut liqueur | frangelico | abv:20 +nuts
+white crème de cacao | white creme de cacao; dutch cacao white creme de cacao; white creme de cacao liqueur; creme de cacao blanc | abv:24
+dark crème de cacao | brown creme de cacao; de kuyper brown creme de cacao; dark creme de cacao; dark creme de cacao liqueur | abv:24
+white crème de menthe | white creme de menthe; menthe pastille; giffard menthe pastille; giffard menthe pastille white creme de menthe; peppermint pastille; giffard peppermint pastille creme de menthe | abv:24
+green crème de menthe | green creme de menthe | abv:24
+crème de violette | creme de violette; creme de violette liqueur; rothman & winter creme de violette | abv:16
+Irish cream liqueur | irish cream; baileys; baileys irish cream liqueur | abv:17 +dairy
+green Chartreuse | green chartreuse liqueur; green verte chartreuse liqueur; chartreuse verte; chartreuse | abv:55
+yellow Chartreuse | yellow chartreuse liqueur; yellow jaune chartreuse liqueur; chartreuse jaune | abv:40
+Bénédictine | benedictine; benedictine d o m; benedictine d o m liqueur | abv:40 +honey
+Drambuie | drambuie liqueur | abv:40 +honey
+Galliano | galliano l'autentico; galliano l'autentico liqueur | abv:42
+falernum | falernum liqueur; velvet falernum; john d taylor's velvet falernum; difford's falernum liqueur | abv:11
+banana liqueur | creme de banane; creme de banane liqueur; banane du bresil; giffard banane du bresil liqueur; bols banana liqueur | abv:20
+melon liqueur | midori; midori melon liqueur; green melon liqueur | abv:20
+limoncello | limoncello liqueur; pallini limoncello | abv:28
+Southern Comfort | southern usa style liqueur; southern comfort liqueur | abv:35
+allspice dram | pimento dram; pimento dram liqueur; st elizabeth allspice dram | abv:22
+ginger liqueur | king's ginger; domaine de canton | abv:25
+honey liqueur | barenjager | abv:30 +honey
+coconut rum | coconut rum liqueur; malibu; malibu coconut liqueur; koko kanu | abv:21
+passion fruit liqueur | passoa; passoa liqueur | abv:17
+lychee liqueur | kwai feh; kwai feh lychee liqueur | abv:20
+Strega | liquore strega | abv:40
+kümmel | kummel; mentzendorff kummel liqueur | abv:38
+Swedish punsch | swedish punsch liqueur; punsch | abv:26
+advocaat | warninks advocaat; advocaat liqueur | abv:17 +egg
+sour apple liqueur | apple schnapps; apple schnapps liqueur; sour apple | abv:18
+sambuca | luxardo sambuca; black sambuca; black sambuca liqueur | abv:40
+pastis | pernod; pernod anise; ricard; ricard pastis; anisette; anisette liqueur; herbsaint; ouzo | abv:45
+Italicus | italicus liqueur | abv:20
+Jägermeister | jagermeister | abv:35
+Campari | italian red bitter liqueur; campari bitter liqueur; red bitter liqueur | abv:25
+Aperol | bittersweet orange red aperitivo; aperol aperitivo | abv:11
+amaro | amaro liqueur | abv:30
+Montenegro < amaro | amaro montenegro; montenegro amaro | abv:23
+Averna < amaro | averna amaro | abv:29
+Cynar < amaro | carciofo amaro; cynar or other carciofo amaro | abv:16
+Amaro Nonino < amaro | nonino; amaro nonino quintessentia | abv:35
+Ramazzotti < amaro | ramazzotti amaro | abv:30
+Fernet-Branca < amaro | fernet; fernet branca; fernet liqueur; fernet branca digestive bitter liqueur | abv:39
+Suze | gentian liqueur; suze gentian liqueur; salers | abv:20
+Amer Picon | picon amer | abv:18
+
+@ wine | Vermouth, wine & sherry | bottle +alcohol abv:16
+dry vermouth | extra dry vermouth; martini extra dry; martini extra dry vermouth; dolin dry; dolin dry vermouth de chambery; noilly prat; french vermouth
+sweet vermouth | red vermouth; rosso vermouth; rouge vermouth; rosso rouge sweet vermouth; italian vermouth; martini rosso; martini rosso sweet vermouth; vermouth di torino; cinzano rosso; cinzano rosso vermouth; dolin rouge; dolin rouge vermouth de chambery; antica formula or other well aged sweet vermouth; well aged sweet vermouth; cocchi storico vermouth di torino
+Carpano Antica < sweet vermouth | carpano antica formula; carpano antica formula vermouth
+Punt e Mes < sweet vermouth | punt e mes vermouth; punt e mes or other full bodied vermouth
+bianco vermouth | blanc vermouth; martini bianco; martini bianco vermouth; dolin blanc
+Lillet Blanc | lillet; lillet blanc or other aromatized wine; aromatized wine | abv:17
+Cocchi Americano | cocchi americano bianco; americano bianco; kina aromatised wine; kina lillet | abv:16
+Dubonnet | dubonnet red; dubonnet rouge | abv:15
+Byrrh | byrrh grand quinquina; byrrh grand quinquina aromatized wine | abv:18
+sherry | | abv:17
+fino sherry < sherry | fino; manzanilla; manzanilla sherry; tio pepe | abv:15
+amontillado sherry < sherry | amontillado
+oloroso sherry < sherry | oloroso
+Pedro Ximénez sherry < sherry | pedro ximenez; px sherry
+port | | abv:20
+tawny port < port
+ruby port < port
+white port < port | dry white port
+madeira | rainwater madeira; verdelho madeira; rainwater verdelho med dry madeira | abv:19
+sparkling wine | | abv:12
+champagne < sparkling wine | brut champagne; rose champagne | abv:12
+prosecco < sparkling wine | prosecco sparkling wine | abv:11
+cava < sparkling wine | cava sparkling wine | abv:12
+white wine | sauvignon blanc; sauvignon blanc wine; chardonnay; chardonnay chablis white wine; pinot grigio; riesling; dry white wine | abv:12
+red wine | shiraz; shiraz red wine; claret; claret red wine; pinot noir; rioja; merlot; cabernet | abv:13
+sake | | abv:15
+
+@ beer | Beer & cider | +alcohol +gluten abv:5
+lager | budweiser budvar; peroni; peroni lager; pilsner; lager beer; mexican lager
+stout | stout beer; guinness
+ale | pale ale; british bitter ale; india pale ale; india pale ale beer; ipa
+cider | apple cider; dry cider; hard cider; medium dry apple cider | -gluten
+
+@ bitters | Bitters | bottle
+aromatic bitters | angostura; angostura aromatic bitters; angostura bitters; angostura or other aromatic bitters
+orange bitters | orange bitters by angostura; regans orange bitters; regans orange bitters no 6; angostura orange bitters
+Peychaud's bitters | peychaud's; peychaud; peychaud's or other creole style bitters; creole style bitters; peychaud's aromatic bitters
+chocolate bitters | bob's chocolate bitters; xocolatl mole bitters; bittermens xocolatl mole bitters; mole bitters; fee brothers aztec chocolate bitters
+grapefruit bitters | bob's grapefruit bitters
+celery bitters
+peach bitters
+lemon bitters
+
+@ syrups | Syrups & sweeteners |
+simple syrup | sugar syrup; simple sugar syrup; rich sugar syrup; rich simple syrup; gomme syrup; gomme; cane sugar syrup; sugar cane syrup; giffard sugar cane syrup; sirop de canne; sirop sucre de canne; monin pure cane sugar syrup; clement sirop de canne
+honey syrup | honey water; honey sugar syrup | +honey
+demerara syrup | muscovado sugar syrup; demerara sugar syrup; demerara dark muscovado sugar syrup; brown sugar syrup
+agave syrup | agave nectar
+maple syrup
+grenadine | grenadine syrup; giffard grenadine; giffard grenadine syrup; monin grenadine; monin grenadine syrup; grenadine pomegranate syrup; pomegranate syrup
+orgeat | orgeat sugar syrup; orgeat syrup; giffard orgeat; giffard orgeat syrup; giffard sirop de orgeat syrup; monin orgeat syrup; almond syrup; orgeat almond sugar syrup | +nuts
+vanilla syrup | vanilla sugar syrup; monin vanilla syrup
+cinnamon syrup | cinnamon sugar syrup; le sirop de monin cannelle sugar syrup
+ginger syrup | ginger sugar syrup; homemade ginger juice syrup; le sirop de monin ginger sugar syrup
+passion fruit syrup | passion fruit sugar syrup; le sirop de monin passion fruit sugar syrup
+raspberry syrup | raspberry sugar syrup; raspberry framboise sugar syrup
+lime cordial | rose's lime; sweetened lime juice
+elderflower cordial | elderflower syrup
+cream of coconut | coco lopez; coco real; coconut cream
+saline solution | difford's saline solution; saline; salt solution; saline solution 4 1
+sugar | white sugar; caster sugar; white caster sugar; powdered sugar; granulated sugar; superfine sugar; sugar cube; cube sugar | staple
+brown sugar | demerara sugar; muscovado sugar; demerara dark muscovado brown sugar; dark brown sugar | suggest
+honey | orange blossom honey; heather honey | +honey suggest
+
+@ juices | Juices | perishable
+lemon juice | fresh lemon juice
+lime juice | fresh lime juice; lime juice burnt
+orange juice | fresh orange juice
+grapefruit juice | pink grapefruit juice; ruby red grapefruit juice; white grapefruit juice; eager pink grapefruit juice
+pineapple juice | fresh pineapple juice
+cranberry juice | cranberry juice drink; cranberry juice cocktail; eager cranberry juice drink
+apple juice | clear apple juice; cloudy apple juice; pressed apple juice
+tomato juice
+pomegranate juice
+pear juice
+blood orange juice
+clementine juice | tangerine juice; mandarin juice; tangerine mandarin clementine juice
+yuzu juice
+coconut water
+passion fruit purée | passion fruit puree; passion fruit juice
+
+@ fresh | Fruit, herbs & eggs | perishable
+lemon | lemon peel; lemon zest; lemon wedge; lemon slice; lemon wheel; lemon twist | | yields: lemon juice
+lime | lime peel; lime zest; lime wedge; lime slice; lime wheel; lime shell | | yields: lime juice
+orange | orange peel; orange zest; orange slice; orange wedge; orange wheel; orange fresh fruit | | yields: orange juice
+grapefruit | ruby red grapefruit; pink grapefruit | | yields: grapefruit juice
+mint | mint leaf; mint sprig; fresh mint; spearmint
+basil | basil leaf; thai basil
+rosemary | rosemary sprig
+thyme | thyme sprig
+sage | sage leaf
+cucumber
+fresh ginger | root ginger; ginger root
+raspberries | raspberry
+strawberries | strawberry
+blackberries | blackberry
+blueberries | blueberry
+pineapple | fresh pineapple
+passion fruit
+banana
+watermelon
+grapes | green grape; red grape; seedless grape
+egg | whole egg; egg white yolk | +egg | yields: egg white; egg yolk
+egg white | pasteurised egg white; pasteurized egg white | +egg
+egg yolk | | +egg
+
+@ dairy | Dairy | perishable +dairy
+cream | heavy cream; double cream; whipping cream; single cream; half and half; single cream half and half; light cream; double cream heavy cream
+milk | whole milk; semi skimmed milk; skim milk
+vanilla ice cream | ice cream
+greek yogurt | yogurt; yoghurt
+condensed milk | sweetened condensed milk
+
+@ mixers | Mixers, tea & coffee |
+soda water | club soda; soda club soda water; soda; sparkling water; carbonated water; seltzer; soda from siphon; carbonated sparkling selzer mineral water; thomas henry soda water; sparkling mineral water
+tonic water | tonic; indian tonic water; thomas henry tonic water; fever tree tonic; fever tree premium indian tonic water; mediterranean tonic water; fever tree mediterranean tonic water
+ginger beer | thomas henry ginger beer
+ginger ale | thomas henry ginger ale
+cola | coca cola; pepsi; pepsi cola
+lemon-lime soda | sprite; lemon lime soda sprite
+lemonade
+grapefruit soda | pink grapefruit soda; thomas henry pink grapefruit soda; squirt
+bitter lemon | thomas henry bitter lemon
+espresso | espresso coffee; coffee; filter coffee; hot coffee | perishable
+cold brew coffee | cold brew | perishable
+black tea | tea; breakfast tea; brewed cold black breakfast tea
+coconut milk
+
+@ pantry | Spices & pantry |
+salt | sea salt; flaky salt | suggest
+black pepper | pepper | suggest
+hot sauce | hot pepper sauce; tabasco; red hot pepper sauce
+Worcestershire sauce | lea & perrins
+nutmeg | freshly grated nutmeg; grated nutmeg
+cinnamon | cinnamon stick; cinnamon powder; ground cinnamon
+celery salt
+cloves | clove
+star anise
+cardamom | green cardamom pod; cardamom pod
+vanilla extract
+orange flower water | orange blossom water; orange flower blossom water
+rose water
+cocktail cherries | maraschino cherry; luxardo maraschino cherry; cocktail cherry; amarena cherry
+olives | green olive; olive
+olive brine
+coffee beans | roasted coffee bean
+aquafaba | chickpea water; aquafaba chickpea water
+
+@ staples | Staples | staple
+water | chilled water; cold water; still water; mineral water; hot water; boiling water; iced water; chilled water omit if using wet ice
+ice | ice cubes; crushed ice; cubed ice

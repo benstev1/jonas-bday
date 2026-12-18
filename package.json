@@ -1,0 +1,35 @@
+{
+  "name": "bar-cart",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config app/vite.config.ts --host",
+    "build": "tsc --noEmit && vite build --config app/vite.config.ts",
+    "preview": "vite preview --config app/vite.config.ts --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data": "tsx tools/build-data.ts",
+    "data:icons": "tsx tools/make-icons.ts"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "dexie-react-hooks": "^1.1.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "csv-parse": "^5.6.0",
+    "fake-indexeddb": "^6.0.1",
+    "sharp": "^0.34.2",
+    "tsx": "^4.19.4",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.2.0"
+  }
+}

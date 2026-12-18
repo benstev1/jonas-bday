@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { addToBar, requestPersistence, saveSettings } from '../db/db';
+import { Checklist } from './Checklist';
+import { isStandalone } from './SettingsTab';
+
+/** Shown once, above the welcome. Change or empty it before deploying. */
+export const GIFT_NOTE = 'Happy birthday, Jonas!';
+
+export function Onboarding() {
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const toggle = (id: number) => setPicked((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
+
+  const finish = async () => {
+    await addToBar([...picked].map((id) => ({ id })));
+    await saveSettings({ onboarded: true });
+    void requestPersistence();
+  };
+
+  return (
+    <div className="screen" style={{ paddingBottom: 'calc(var(--safe-bottom) + 96px)' }}>
+      {GIFT_NOTE && <div className="gift-note">{GIFT_NOTE}</div>}
+      <h1 className="recipe-title" style={{ fontSize: 32, marginTop: 8 }}>What's in your bar?</h1>
+      <p className="muted" style={{ fontSize: 17 }}>
+        Tap everything you have. Bar Cart finds what you can mix from about 6,700 cocktails, and what you're one swap or one bottle away from.
+      </p>
+      <p className="muted small" style={{ marginTop: 8 }}>Ice, water and sugar are assumed. You can search for anything else, brands included, later.</p>
+
+      <Checklist selected={picked} onToggle={toggle} />
+
+      {!isStandalone() && (
+        <div className="banner info" style={{ marginTop: 24 }}>
+          To install: in Safari, tap Share, then “Add to Home Screen”. Open it from there so your bar is kept safely.
+        </div>
+      )}
+
+      <div className="onboard-foot">
+        <button className="btn primary block" onClick={() => void finish()}>
+          {picked.size ? `Start with ${picked.size} ${picked.size === 1 ? 'item' : 'items'}` : 'Skip for now'}
+        </button>
+      </div>
+    </div>
+  );
+}
