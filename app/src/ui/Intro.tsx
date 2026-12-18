@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Frame, Icon } from './components';
 import { Onboarding, type FinishIntro } from './Onboarding';
+import { PHOTOS } from './photos';
 import { TypeIcon } from './TypeIcon';
 
 /**
@@ -22,8 +23,6 @@ const FX: Record<Fx, { swap: number; end: number }> = {
 export const CHEERS_MS = { cover: 800, reveal: 2000, end: 2700 };
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const PHOTO = `${import.meta.env.BASE_URL}elements/jonas.webp`;
 
 /**
  * The corner radius of this iPhone's screen (pt, from Apple's display specs), plus a little so the gold edge
@@ -55,6 +54,8 @@ export function Intro({ onFinish }: { onFinish: FinishIntro }) {
   const [fx, setFx] = useState<Fx>();
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+  // Fetch the later photos now, so they're ready the moment their page or toast appears.
+  useEffect(() => { for (const src of [PHOTOS.pour, PHOTOS.cheers]) new Image().src = src; }, []);
 
   const go = (next: Step, kind: Fx) => {
     if (fx) return;
@@ -96,7 +97,7 @@ function Hello({ onNext }: { onNext: () => void }) {
           Continue<Icon name="chevron" />
         </button>
       </div>
-      <img className="intro-photo" src={PHOTO} alt="Jonas" decoding="async" style={at(1.2)} />
+      <img className="intro-photo" src={PHOTOS.hello} alt="Jonas" decoding="async" style={at(1.2)} />
     </div>
   );
 }
@@ -181,16 +182,15 @@ function Pour() {
   );
 }
 
-/** A gold iris opens from the button he tapped, two glasses clink, then it fades onto the app. */
+/** A gold iris opens from the button he tapped, he rises in raising a glass, it glints, then it fades onto the app. */
 export function Cheers({ x, y, out }: { x: number; y: number; out: boolean }) {
   return (
     <div className={'fx cheers' + (out ? ' out' : '')} style={{ '--x': `${x}px`, '--y': `${y}px` } as CSSProperties} role="status">
-      <div className="clink" aria-hidden="true">
-        <span className="glass l"><TypeIcon type="sour" /></span>
-        <i className="spark" />
-        <span className="glass r"><TypeIcon type="sour" /></span>
-      </div>
       <p className="cheers-text">Cheers, Jonas!</p>
+      <div className="cheers-photo" aria-hidden="true">
+        <img src={PHOTOS.cheers} alt="" />
+        <i className="spark" />
+      </div>
     </div>
   );
 }

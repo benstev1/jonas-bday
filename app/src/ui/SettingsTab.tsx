@@ -5,6 +5,7 @@ import { capitalize } from '../domain/text';
 import { useDrinkStore, useSettingsOrDefault } from '../state/hooks';
 import { Switch } from './components';
 import { IngredientPicker } from './IngredientPicker';
+import { PHOTOS } from './photos';
 
 const BACKUP_NUDGE_DAYS = 21;
 
@@ -141,6 +142,11 @@ export function SettingsTab({ notify }: { notify: (msg: string) => void }) {
         <div style={{ marginTop: 6 }}>Recipes are from Difford's Guide via a public dataset, for personal use. Strength and diet labels are estimates. Please drink responsibly.</div>
       </div>
       <button className="btn block" style={{ marginTop: 16 }} onClick={() => void saveSettings({ onboarded: false })}>Replay the birthday intro</button>
+
+      <figure className="keepsake">
+        <div className="keepsake-photo"><img src={PHOTOS.crew} alt="Jonas and two friends celebrating with bottles" loading="lazy" /></div>
+        <figcaption>Here's to many more.</figcaption>
+      </figure>
 
       {editingStaples && (
         <IngredientPicker

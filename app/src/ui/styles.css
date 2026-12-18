@@ -474,7 +474,7 @@ button.section-title { background: none; }
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35) inset;
 }
 .feature-badge svg { width: 24px; height: 24px; }
-.intro-foot { margin-top: auto; position: relative; z-index: 1; padding: 20px var(--frame-x) calc(var(--safe-bottom) + var(--frame-y) + 18px); }
+.intro-foot { margin-top: auto; position: relative; z-index: 1; padding: 20px var(--frame-x) calc(max(var(--safe-bottom), 16px) + var(--frame-y) + 18px); }
 
 /* The checklist rises in as the champagne drains away. */
 .app.onboarding .screen { animation: setup-in 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -532,9 +532,9 @@ button.section-title { background: none; }
 }
 @keyframes bubble { from { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } to { opacity: 0; transform: translate(6px, -80vh); } }
 
-/* 3. A gold iris opens from the button he tapped, two glasses clink, then it fades onto the app. */
+/* 3. A gold iris opens from the button he tapped, he rises in raising a glass, then it fades onto the app. */
 .cheers {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #3d0a17;
+  color: #3d0a17;
   background: radial-gradient(circle at 50% 42%, #fbecb8 0%, #e6c36a 40%, #b88a32 82%, #8f6a22 100%);
   clip-path: circle(0px at var(--x) var(--y));
   animation: iris 0.8s cubic-bezier(0.7, 0, 0.25, 1) forwards;
@@ -542,18 +542,22 @@ button.section-title { background: none; }
 @keyframes iris { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
 .cheers.out { clip-path: none; animation: cheers-out 0.7s ease-in forwards; }
 @keyframes cheers-out { to { opacity: 0; transform: scale(1.04); } }
-.cheers-text { font-family: var(--font-display); font-size: 46px; letter-spacing: 0.02em; animation: reveal 0.8s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.clink { display: flex; align-items: flex-start; }
-.clink .glass { width: 92px; height: 92px; transform-origin: 50% 100%; animation: 1s 0.4s cubic-bezier(0.5, 0, 0.3, 1.4) both; }
-.clink .glass svg { width: 100%; height: 100%; }
-.clink .glass.l { animation-name: clink-l; }
-.clink .glass.r { animation-name: clink-r; }
-@keyframes clink-l { from { opacity: 0; transform: translateX(-44px) rotate(-30deg); } 60% { opacity: 1; transform: translateX(10px) rotate(16deg); } to { transform: translateX(6px) rotate(12deg); } }
-@keyframes clink-r { from { opacity: 0; transform: translateX(44px) rotate(30deg); } 60% { opacity: 1; transform: translateX(-10px) rotate(-16deg); } to { transform: translateX(-6px) rotate(-12deg); } }
-.clink .spark {
-  width: 36px; height: 36px; margin: -8px -16px 0; position: relative; z-index: 1; background: #fffaf0;
+.cheers-text {
+  position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 10vh); text-align: center;
+  font-family: var(--font-display); font-size: 50px; letter-spacing: 0.02em;
+  animation: reveal 0.8s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* He rises in from the bottom raising his glass; a star glints on the glass as it "clinks". */
+.cheers-photo {
+  position: absolute; left: 50%; bottom: 0; height: min(64vh, 600px); aspect-ratio: 689 / 1390;
+  transform: translateX(-50%); animation: cheers-rise 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.cheers-photo img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 12px 30px rgb(61 10 23 / 0.45)); }
+@keyframes cheers-rise { from { opacity: 0; transform: translate(-50%, 80px); } }
+.cheers-photo .spark {
+  position: absolute; left: 48%; top: 24%; width: 46px; height: 46px; margin: -23px 0 0 -23px; background: #fffaf0;
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-  animation: burst 0.7s 0.95s ease-out both;
+  animation: burst 0.8s 1.15s ease-out both;
 }
 @keyframes burst { from { opacity: 1; transform: scale(0) rotate(0); } 50% { opacity: 1; } to { opacity: 0; transform: scale(1.8) rotate(90deg); } }
 
@@ -569,3 +573,26 @@ button.section-title { background: none; }
   .app.onboarding .screen, .app.onboarding .onboard-foot, .app.entered .screen, .app.entered .tabbar { animation: none; }
   .sparkles { display: none; }
 }
+
+/* Ingredient setup: Jonas at the bar, set into the corner beside the heading and fading into the velvet. */
+.setup-head { display: flow-root; }
+.setup-photo {
+  float: right; width: 44%; max-width: 210px; height: auto; aspect-ratio: 600 / 614; margin: -4px -6px 8px 12px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 97%); mask-image: linear-gradient(to bottom, #000 60%, transparent 97%);
+  filter: drop-shadow(0 0 18px rgb(243 220 149 / 0.2));
+  animation: reveal 1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Settings keepsake: the group photo as a gold-edged print, set slightly askew. */
+.keepsake {
+  margin: 34px auto 12px; max-width: 320px; padding: 12px 12px 14px; border-radius: 4px;
+  background: linear-gradient(170deg, #f8efda, #e8d9b6); box-shadow: 0 0 0 1px var(--gold), 0 16px 34px rgb(0 0 0 / 0.55);
+  transform: rotate(-2deg);
+}
+.keepsake-photo {
+  display: flex; align-items: flex-end; overflow: hidden; padding-top: 12px; border: 1px solid var(--gold-deep);
+  background: radial-gradient(circle at 50% 30%, #7d1529, #3d0a17 65%, #22040c);
+}
+.keepsake-photo img { display: block; width: 100%; height: auto; aspect-ratio: 888 / 704; }
+.keepsake figcaption { margin-top: 12px; text-align: center; font-family: var(--font-display); font-size: 23px; color: #4a0d1b; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: reduce) { .setup-photo { animation: none; } }
