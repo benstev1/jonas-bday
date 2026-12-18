@@ -437,16 +437,19 @@ button.section-title { background: none; }
 }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 50% { opacity: 0.85; transform: scale(1) rotate(45deg); } }
 
-/* His photo sits in the bottom-left corner, under the gold edge, and rises in. */
+/* The greeting and its button sit centred in the space above the photo. */
+.hello .intro-copy { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-top: var(--frame-y); padding-bottom: 8px; }
+.intro-next { align-self: center; margin-top: 30px; padding: 0 18px 0 26px; }
+
+/* His photo fills the bottom-left corner, under the gold edge, and rises in. */
 .intro-photo {
-  position: absolute; left: 0; bottom: 0; z-index: 1;
-  width: min(58%, calc(100% - 165px), 320px); height: auto; aspect-ratio: 960 / 1190; max-height: 56%;
+  position: relative; z-index: 1; flex: none; align-self: flex-start; display: block;
+  width: min(74%, 340px); height: auto; aspect-ratio: 960 / 1190; max-height: 48%;
   object-fit: contain; object-position: left bottom;
   filter: drop-shadow(0 0 22px rgb(243 220 149 / 0.25));
   animation: photo-in 1.2s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes photo-in { from { opacity: 0; transform: translate(-28px, 48px) scale(0.96); } }
-.intro-next { position: absolute; z-index: 2; right: var(--frame-x); bottom: calc(var(--frame-y) + 24px); padding: 0 16px 0 22px; }
 
 .intro-lead { margin-top: 22px; font-size: 19px; color: var(--muted); font-style: italic; }
 .intro-features { list-style: none; margin: 20px auto 0; padding: 0; display: flex; flex-direction: column; gap: 14px; max-width: 330px; text-align: left; }

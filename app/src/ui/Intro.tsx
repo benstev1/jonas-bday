@@ -67,11 +67,11 @@ function Hello({ onNext }: { onNext: () => void }) {
           <span className="word reveal" style={at(1.05)}>birthday!</span>
         </h1>
         <Flourish delay={1.5} />
+        <button className="btn primary intro-next reveal" style={at(2.1)} onClick={onNext}>
+          Continue<Icon name="chevron" />
+        </button>
       </div>
       <img className="intro-photo" src={PHOTO} alt="Jonas" decoding="async" style={at(1.2)} />
-      <button className="btn primary intro-next reveal" style={at(2.1)} onClick={onNext}>
-        Continue<Icon name="chevron" />
-      </button>
     </div>
   );
 }
