@@ -2,12 +2,12 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState } from 'react';
 import { db, logMade, saveSettings, toggleFavorite } from '../db/db';
 import { matcher, taxonomy } from '../domain/data';
-import { BASE_LABELS, EFFORT_LABELS, STRENGTH_LABELS, STYLE_LABELS, TECH_LABELS, strengthOf, type Drink } from '../domain/drinks';
-import { DIET_LABELS, fitsDiet, type Diet } from '../domain/filters';
+import { TECH_LABELS, TYPE_LABELS, drinkType, splitTitle, type Drink } from '../domain/drinks';
 import { capitalize } from '../domain/text';
 import { useBar, useDrinkStore, useSettingsOrDefault } from '../state/hooks';
 import { Check, Icon, Page, Sheet } from './components';
 import { IngredientPicker } from './IngredientPicker';
+import { TypeBadge } from './TypeIcon';
 import { formatAmount } from './units';
 
 const names = (ids: number[]) => ids.map((id) => taxonomy.name(id)).join(' + ');
@@ -112,8 +112,11 @@ export function DrinkView({ drinkId, onBack, onOpen, notify }: {
   }
   if (!drink) return <Page onBack={onBack}><div className="empty"><div className="spinner" /></div></Page>;
 
-  const diets = (Object.keys(DIET_LABELS) as Diet[]).filter((d) => fitsDiet(drink.dietMask, d) && d === 'vegan');
   const techs = drink.techs.filter((t) => t !== 'special');
+  const type = drinkType(drink.styles);
+  const [title, variant] = splitTitle(drink.title);
+  const strength = drink.stdDrinks > 0 ? `about ${drink.stdDrinks} std ${drink.stdDrinks === 1 ? 'drink' : 'drinks'}` : 'alcohol-free';
+  const details = [drink.glass, techs.map((t) => TECH_LABELS[t]).join(', '), strength].filter(Boolean).join(' · ');
   let needCount = 0;
 
   return (
@@ -130,19 +133,13 @@ export function DrinkView({ drinkId, onBack, onOpen, notify }: {
       }
       footer={<button className="btn primary block" onClick={() => setMadeIt(true)}><Icon name="check" />I made this</button>}
     >
-      <h1 className="recipe-title">{drink.title}</h1>
-      <div className="meta">
-        {drink.glass && <span><b>{drink.glass}</b></span>}
-        {techs.length > 0 && <span>{techs.map((t) => TECH_LABELS[t]).join(', ')}</span>}
-        <span>{EFFORT_LABELS[drink.effort]}</span>
-      </div>
-      <div className="chips" style={{ marginTop: 10, gap: 6 }}>
-        <span className="chip static">
-          {STRENGTH_LABELS[strengthOf(drink.stdDrinks)]}{drink.stdDrinks > 0 ? ` · about ${drink.stdDrinks} std ${drink.stdDrinks === 1 ? 'drink' : 'drinks'}` : ''}
-        </span>
-        {drink.base && <span className="chip static">{BASE_LABELS[drink.base]}</span>}
-        {drink.styles.filter((s) => s !== 'zero-proof').map((s) => <span key={s} className="chip static">{STYLE_LABELS[s]}</span>)}
-        {diets.map((d) => <span key={d} className="chip static good">{DIET_LABELS[d]}</span>)}
+      <h1 className="recipe-title">{title}</h1>
+      <div className="drink-type">
+        <TypeBadge type={type} large />
+        <div className="grow">
+          <div className="type-label">{TYPE_LABELS[type]}{variant && <span className="variant"> · {variant}</span>}</div>
+          <div className="muted small">{details}</div>
+        </div>
       </div>
 
       <div className="section-title" style={{ alignItems: 'center' }}>

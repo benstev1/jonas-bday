@@ -1,48 +1,60 @@
 import { useEffect, useMemo, useState } from 'react';
-import { saveSettings } from '../db/db';
+import { saveSettings, toggleFavorite } from '../db/db';
 import { matcher, taxonomy } from '../domain/data';
-import { BASE_LABELS, EFFORT_LABELS, STRENGTH_LABELS, STYLE_LABELS, strengthOf } from '../domain/drinks';
+import { BASE_LABELS, TYPE_LABELS, drinkType, splitTitle } from '../domain/drinks';
 import { activeFilterCount, applyFilters, EMPTY_FILTERS, SORT_LABELS, sortResults, type Filters, type SortKey } from '../domain/filters';
 import type { MatchResult } from '../domain/match';
 import type { Base } from '../domain/taxonomy';
 import { useBar, useDrinkStore, useFavorites, useSettings } from '../state/hooks';
+import { capitalize } from '../domain/text';
 import { Chip, Icon } from './components';
 import { FilterSheet } from './FilterSheet';
+import { TypeBadge } from './TypeIcon';
 
 const PAGE = 40;
 const QUICK_BASES: Base[] = ['gin', 'whiskey', 'rum', 'agave', 'vodka', 'brandy'];
 
-const names = (ids: number[]) => ids.map((id) => taxonomy.name(id)).join(' + ');
+const name = (id: number) => taxonomy.name(id);
+const names = (ids: number[]) => ids.map(name).join(' + ');
+
+/** The one line under a drink's name: its type when ready, otherwise what's missing. */
+function summary(result: MatchResult): { text: string; tone?: 'need' | 'swap' | 'make' } {
+  const d = result.drink;
+  if (result.status === 'ready') return { text: `${TYPE_LABELS[drinkType(d.styles)]} · ${d.required.length} ingredients` };
+  const swaps = result.subs.filter((s) => s.kind === 'swap');
+  if (result.need.length) {
+    const more = swaps.length ? ` · ${swaps.length} ${swaps.length === 1 ? 'swap' : 'swaps'}` : '';
+    return { text: `Need ${result.need.map(name).join(' & ')}${more}`, tone: 'need' };
+  }
+  if (swaps.length) {
+    const more = swaps.length > 1 ? ` +${swaps.length - 1}` : '';
+    return { text: `${capitalize(names(swaps[0].use))} instead of ${name(swaps[0].missing)}${more}`, tone: 'swap' };
+  }
+  const makes = result.subs.filter((s) => s.kind === 'make');
+  return { text: `Make ${makes.map((m) => name(m.missing)).join(' & ')} first`, tone: 'make' };
+}
 
 export function DrinkCard({ result, onOpen, favorite }: { result: MatchResult; onOpen: () => void; favorite: boolean }) {
   const d = result.drink;
-  const makes = result.subs.filter((s) => s.kind === 'make');
-  const swaps = result.subs.filter((s) => s.kind === 'swap');
+  const [title, variant] = splitTitle(d.title);
+  const line = summary(result);
   return (
-    <button className="card recipe-card" onClick={onOpen}>
-      <h3>{favorite && <span className="fav-dot" aria-label="Favorite">★ </span>}{d.title}</h3>
-      <div className="meta">
-        <span><b>{d.required.length}</b> ingredients</span>
-        <span>{STRENGTH_LABELS[strengthOf(d.stdDrinks)]}</span>
-        {d.base && <span>{BASE_LABELS[d.base]}</span>}
-        <span>{EFFORT_LABELS[d.effort]}</span>
-      </div>
-      {(d.styles.length > 0 || (result.status === 'ready' && makes.length > 0)) && (
-        <div className="chips">
-          {result.status === 'ready' && makes.length > 0 && <span className="chip static warn">Prep: {makes.map((m) => taxonomy.name(m.missing)).join(', ')}</span>}
-          {d.styles.filter((s) => s !== 'zero-proof' || d.styles.length === 1).slice(0, 2).map((s) => <span key={s} className="chip static">{STYLE_LABELS[s]}</span>)}
+    <div className="card drink-row">
+      <button className="drink-open" onClick={onOpen}>
+        <TypeBadge type={drinkType(d.styles)} />
+        <div className="grow">
+          <div className="drink-name">{title}{variant && <span className="variant"> {variant}</span>}</div>
+          <div className={'drink-line' + (line.tone ? ` ${line.tone}` : '')}>{line.text}</div>
         </div>
-      )}
-      {result.status === 'near' && (
-        <div className="needs">
-          {result.need.length > 0 && <div className="buy">Need: {result.need.map((id) => taxonomy.name(id)).join(', ')}</div>}
-          {swaps.map((s) => (
-            <div key={s.missing} className="swap">Use {names(s.use)} instead of {taxonomy.name(s.missing)}{s.quality === 'good' ? '' : ' (works, a bit different)'}</div>
-          ))}
-          {makes.map((s) => <div key={s.missing} className="make">Make {taxonomy.name(s.missing)} from {names(s.use)}</div>)}
-        </div>
-      )}
-    </button>
+      </button>
+      <button
+        className="icon-btn fav-btn" aria-pressed={favorite}
+        aria-label={favorite ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
+        onClick={() => void toggleFavorite(d.id, d.title)}
+      >
+        <Icon name="star" />
+      </button>
+    </div>
   );
 }
 
@@ -99,10 +111,7 @@ export function DrinksTab({ onOpen, onGoBar }: { onOpen: (drinkId: number) => vo
   return (
     <div className="screen">
       <div className="screen-head">
-        <div>
-          <h1>Drinks</h1>
-          <div className="screen-sub">From {bar.length} {bar.length === 1 ? 'thing' : 'things'} in your bar and {store.drinks.length.toLocaleString()} recipes</div>
-        </div>
+        <h1>Drinks</h1>
       </div>
 
       {bar.length === 0 ? (
@@ -113,17 +122,18 @@ export function DrinksTab({ onOpen, onGoBar }: { onOpen: (drinkId: number) => vo
         </div>
       ) : (
         <>
+          <div className="controls">
           <div className="segmented" role="group" aria-label="Which drinks to show">
             <button aria-pressed={mode === 'ready'} onClick={() => setMode('ready')}>Ready now<span className="count">{lists.ready.length.toLocaleString()}</span></button>
             <button aria-pressed={mode === 'near'} onClick={() => setMode('near')}>Almost there<span className="count">{lists.near.length.toLocaleString()}</span></button>
           </div>
 
-          <div className="search" style={{ marginTop: 12 }}>
+          <div className="search">
             <Icon name="search" />
             <input className="field" type="search" placeholder="Search by name" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
 
-          <div className="chips scroll" style={{ marginTop: 10 }}>
+          <div className="chips scroll">
             <button className="chip" aria-pressed={nFilters > 0} onClick={() => setShowFilters(true)}><Icon name="filter" />Filters{nFilters ? ` · ${nFilters}` : ''}</button>
             <label className="chip" style={{ position: 'relative' }}>
               <Icon name="sort" />{SORT_LABELS[sort]}
@@ -138,17 +148,14 @@ export function DrinksTab({ onOpen, onGoBar }: { onOpen: (drinkId: number) => vo
               <Chip key={b} on={filters.bases.length === 1 && filters.bases[0] === b} onClick={() => quickBase(b)}>{BASE_LABELS[b]}</Chip>
             ))}
           </div>
-
-          {mode === 'near' && list.length > 0 && (
-            <p className="muted small" style={{ margin: '12px 4px 0' }}>
-              Drinks you can make with a swap, or with {settings.nearMissMax === 1 ? 'one more thing' : `up to ${settings.nearMissMax} more things`}. Fewest bottles needed first.
-            </p>
-          )}
-
-          <div style={{ marginTop: 14 }}>
-            {list.slice(0, shown).map((m) => <DrinkCard key={m.drink.id} result={m} favorite={favorites.has(m.drink.id)} onOpen={() => onOpen(m.drink.id)} />)}
-            {list.length > shown && <button className="btn block" onClick={() => setShown((n) => n + PAGE)}>Show more ({(list.length - shown).toLocaleString()} left)</button>}
           </div>
+
+          {list.length > 0 && (
+            <div className="drink-cards">
+              {list.slice(0, shown).map((m) => <DrinkCard key={m.drink.id} result={m} favorite={favorites.has(m.drink.id)} onOpen={() => onOpen(m.drink.id)} />)}
+            </div>
+          )}
+          {list.length > shown && <button className="btn block" style={{ marginTop: 18 }} onClick={() => setShown((n) => n + PAGE)}>Show more ({(list.length - shown).toLocaleString()} left)</button>}
 
           {list.length === 0 && (
             <div className="empty">

@@ -1,0 +1,12 @@
+/*
+ * Display face: Gilda Display by Eduardo Tunni, SIL Open Font License 1.1 (gilda-display-OFL.txt).
+ * Latin subset from Google Fonts. Chosen as a free stand-in for Ethereal (Kereatype), whose demo
+ * licence doesn't allow use in apps or websites.
+ */
+@font-face {
+  font-family: 'Gilda Display';
+  src: url('gilda-display.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

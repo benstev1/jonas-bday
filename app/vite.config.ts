@@ -25,8 +25,8 @@ export default defineConfig({
         orientation: 'portrait',
         start_url: base,
         scope: base,
-        background_color: '#f5f4ef',
-        theme_color: '#9b2c3a',
+        background_color: '#3d0a17',
+        theme_color: '#2a0610',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -34,7 +34,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,woff,otf,ttf}'],
         globIgnores: ['data/**'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,

@@ -13,7 +13,7 @@ const plain = (size: number, file: string) => sharp(svg, { density: 300 }).resiz
 const maskable = async (size: number, file: string) => {
   const inner = Math.round(size * 0.78);
   const art = await sharp(svg, { density: 300 }).resize(inner, inner).png().toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: '#9b2c3a' } })
+  await sharp({ create: { width: size, height: size, channels: 4, background: '#4a0d1b' } })
     .composite([{ input: art, gravity: 'centre' }]).png().toFile(resolve(pub, file));
 };
 

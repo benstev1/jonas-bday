@@ -119,3 +119,20 @@ export function decodeDrink(r: DrinkRow): Drink {
     base: r.b, styles: r.s, techs: r.k, stdDrinks: r.d, effort: r.e, dietMask: r.f, rank: r.r,
   };
 }
+
+/** One type per drink, for its icon and label. The most specific style wins. */
+export type DrinkType = Style | 'cocktail';
+const TYPE_ORDER: Style[] = ['zero-proof', 'hot', 'shot', 'tiki', 'sparkling', 'highball', 'creamy', 'sour', 'bitter', 'spirit-forward'];
+export function drinkType(styles: readonly Style[]): DrinkType {
+  return TYPE_ORDER.find((s) => styles.includes(s)) ?? 'cocktail';
+}
+export const TYPE_LABELS: Record<DrinkType, string> = {
+  sour: 'Sour', highball: 'Highball', 'spirit-forward': 'Spirit-forward', sparkling: 'Sparkling', tiki: 'Tiki',
+  creamy: 'Creamy', bitter: 'Bitter', hot: 'Hot', shot: 'Shot', 'zero-proof': 'Zero-proof', cocktail: 'Cocktail',
+};
+
+/** "Whiskey Sour (Difford's recipe)" → ["Whiskey Sour", "Difford's recipe"], so the variant can be shown quietly. */
+export function splitTitle(title: string): [string, string | undefined] {
+  const m = /^(.+?)\s*\(([^()]+)\)\s*$/.exec(title);
+  return m ? [m[1], m[2]] : [title, undefined];
+}

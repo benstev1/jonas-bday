@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useSettings } from './state/hooks';
 import { BarTab } from './ui/BarTab';
-import { Icon, Toast } from './ui/components';
+import { Frame, Icon, Toast } from './ui/components';
 import { DrinksTab } from './ui/DrinksTab';
 import { DrinkView } from './ui/DrinkView';
 import { HistoryTab } from './ui/HistoryTab';
@@ -25,10 +25,11 @@ export function App() {
   const clearToast = useCallback(() => setToast(undefined), []);
 
   if (!settings) return <div className="app" />;
-  if (!settings.onboarded) return <div className="app"><Onboarding /></div>;
+  if (!settings.onboarded) return <div className="app onboarding"><Frame /><Onboarding /></div>;
 
   return (
     <div className="app">
+      <Frame />
       {tab === 'bar' && <BarTab notify={notify} onShowDrinks={() => setTab('drinks')} />}
       {tab === 'drinks' && <DrinksTab onOpen={setDrinkId} onGoBar={() => setTab('bar')} />}
       {tab === 'history' && <HistoryTab onOpen={setDrinkId} />}

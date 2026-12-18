@@ -65,7 +65,7 @@ export function BarTab({ notify, onShowDrinks }: { notify: (msg: string) => void
         </button>
       )}
 
-      <div className="row" style={{ marginTop: 12 }}>
+      <div className="row" style={{ marginTop: 18 }}>
         <button className="btn grow" onClick={() => setAdding('checklist')}><Icon name="grid" />Quick add</button>
         <button className="btn grow" onClick={() => setAdding('search')}><Icon name="search" />Search</button>
       </div>
@@ -78,7 +78,7 @@ export function BarTab({ notify, onShowDrinks }: { notify: (msg: string) => void
       ) : (
         <>
           {bar.length > 10 && (
-            <div className="search" style={{ marginTop: 12 }}>
+            <div className="search" style={{ marginTop: 18 }}>
               <Icon name="search" />
               <input className="field" type="search" placeholder="Find in your bar" value={filter} onChange={(e) => setFilter(e.target.value)} />
             </div>

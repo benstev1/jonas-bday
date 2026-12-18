@@ -5,3 +5,7 @@ dist/
 # Raw downloaded datasets (re-download with the commands in README)
 data/raw/
 data/reports/
+
+# Demo/trial fonts: licensed for local testing only, never commit or deploy them
+app/public/fonts/*Demo*
+data/fonts/

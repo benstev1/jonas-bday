@@ -17,7 +17,8 @@ export function Onboarding() {
   };
 
   return (
-    <div className="screen" style={{ paddingBottom: 'calc(var(--safe-bottom) + 96px)' }}>
+    <>
+    <div className="screen">
       {GIFT_NOTE && <div className="gift-note">{GIFT_NOTE}</div>}
       <h1 className="recipe-title" style={{ fontSize: 32, marginTop: 8 }}>What's in your bar?</h1>
       <p className="muted" style={{ fontSize: 17 }}>
@@ -32,12 +33,14 @@ export function Onboarding() {
           To install: in Safari, tap Share, then “Add to Home Screen”. Open it from there so your bar is kept safely.
         </div>
       )}
-
-      <div className="onboard-foot">
-        <button className="btn primary block" onClick={() => void finish()}>
-          {picked.size ? `Start with ${picked.size} ${picked.size === 1 ? 'item' : 'items'}` : 'Skip for now'}
-        </button>
-      </div>
     </div>
+
+    {/* Outside the scrolling screen, which clips to the frame. */}
+    <div className="onboard-foot">
+      <button className="btn primary block" onClick={() => void finish()}>
+        {picked.size ? `Start with ${picked.size} ${picked.size === 1 ? 'item' : 'items'}` : 'Skip for now'}
+      </button>
+    </div>
+    </>
   );
 }

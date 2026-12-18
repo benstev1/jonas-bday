@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 const paths: Record<string, ReactNode> = {
   bar: <><path d="M10 3h4v3.5c1.8.8 3 2.6 3 4.7V21H7v-9.8c0-2.1 1.2-3.9 3-4.7z" /><path d="M7 14h10" /></>,
@@ -37,7 +38,8 @@ export function Sheet({ title, onClose, children, footer, full }: {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  return (
+  // Rendered at the top of the document so it isn't clipped by the framed, scrolling screen it opens from.
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
       <div className={'sheet' + (full ? ' full' : '')} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
@@ -47,8 +49,14 @@ export function Sheet({ title, onClose, children, footer, full }: {
         <div className="sheet-body">{children}</div>
         {footer && <div className="sheet-foot">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
+}
+
+/** The thin gold line around the screen edge. */
+export function Frame() {
+  return <div className="frame" aria-hidden="true" />;
 }
 
 export function Page({ title, onBack, children, footer, actions }: {
@@ -62,7 +70,10 @@ export function Page({ title, onBack, children, footer, actions }: {
           <div className="title">{title}</div>
           {actions}
         </div>
-        <div className="page-body">{children}</div>
+        <div className="page-main">
+          <Frame />
+          <div className="page-body">{children}</div>
+        </div>
         {footer && <div className="page-foot">{footer}</div>}
       </div>
     </div>

@@ -1,9 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#9b2c3a"/>
-  <path d="M120 140h272L256 290z" fill="#fff4e8"/>
-  <path d="M164 176h184l-92 104z" fill="#f0b860"/>
-  <path d="M256 290v110" stroke="#fff4e8" stroke-width="22" stroke-linecap="round"/>
-  <path d="M190 404h132" stroke="#fff4e8" stroke-width="22" stroke-linecap="round"/>
-  <path d="M318 150l58-58" stroke="#fff4e8" stroke-width="14" stroke-linecap="round"/>
-  <circle cx="296" cy="196" r="22" fill="#c9283b"/>
+  <defs>
+    <radialGradient id="velvet" cx="30%" cy="15%" r="95%">
+      <stop offset="0" stop-color="#8a1a34"/>
+      <stop offset=".45" stop-color="#55101f"/>
+      <stop offset="1" stop-color="#22040c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f6a22"/>
+      <stop offset=".25" stop-color="#d9b45a"/>
+      <stop offset=".5" stop-color="#f6e3a1"/>
+      <stop offset=".75" stop-color="#c99a3a"/>
+      <stop offset="1" stop-color="#e6c873"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#velvet)"/>
+  <rect x="26" y="26" width="460" height="460" rx="92" fill="none" stroke="url(#gold)" stroke-width="8"/>
+  <rect x="42" y="42" width="428" height="428" rx="80" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".7"/>
+  <path d="M128 150h256L256 292z" fill="url(#gold)"/>
+  <path d="M170 178h172l-86 95z" fill="#6a1328"/>
+  <circle cx="300" cy="208" r="20" fill="url(#gold)"/>
+  <path d="M256 292v104" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M192 400h128" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M322 160l60-62" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
 </svg>
