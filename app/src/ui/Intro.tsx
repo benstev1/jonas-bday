@@ -25,6 +25,28 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 const PHOTO = `${import.meta.env.BASE_URL}elements/jonas.webp`;
 
+/**
+ * The corner radius of this iPhone's screen (pt, from Apple's display specs), plus a little so the gold edge
+ * stays inside the curve. Keyed by screen size; iPhones with a home button, and other phones, stay square.
+ */
+const CORNERS: Record<string, number> = {
+  '375x812': 44, // X, XS, 11 Pro, 12 mini, 13 mini
+  '414x896': 42, // XR, XS Max, 11, 11 Pro Max
+  '390x844': 48, // 12, 13, 14, 16e
+  '428x926': 54, // 12 Pro Max, 13 Pro Max, 14 Plus
+  '393x852': 55, // 14 Pro, 15, 15 Pro, 16
+  '430x932': 55, // 14 Pro Max, 15 Plus, 15 Pro Max, 16 Plus
+  '402x874': 62, // 16 Pro, 17, 17 Pro
+  '420x912': 62, // Air
+  '440x956': 62, // 16 Pro Max, 17 Pro Max
+};
+function screenCorner(): number {
+  if (!/iPhone/.test(navigator.userAgent)) return 0;
+  const w = Math.min(screen.width, screen.height), h = Math.max(screen.width, screen.height);
+  const r = CORNERS[`${w}x${h}`] ?? (h >= 812 ? 55 : 0);
+  return r ? r + 4 : 0;
+}
+
 /** Delay before an element plays its entrance, in seconds. */
 const at = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
@@ -45,7 +67,10 @@ export function Intro({ onFinish }: { onFinish: FinishIntro }) {
   };
 
   return (
-    <div className={'app ' + (step === 'setup' ? 'onboarding' : 'intro')}>
+    <div
+      className={'app ' + (step === 'setup' ? 'onboarding' : 'intro')}
+      style={step === 'setup' ? undefined : ({ '--frame-r': `${screenCorner()}px` } as CSSProperties)}
+    >
       <Frame />
       {step === 'hello' && <Hello onNext={() => go('welcome', 'curtain')} />}
       {step === 'welcome' && <Welcome onNext={() => go('setup', 'pour')} />}

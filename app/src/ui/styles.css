@@ -405,10 +405,9 @@ button.section-title { background: none; }
 /* ================================================================ birthday intro (ui/Intro.tsx) */
 .app.intro {
   --bar-h: 0px;
-  /* No menu here, so the gold edge runs to the very bottom of the screen, curving with the corners on
-     phones that have rounded ones (those with a home bar; the inset is 0 on phones with a home button). */
+  /* No menu here, so the gold edge runs to the very bottom of the screen, curving with the iPhone's
+     corners (--frame-r is set from the screen size in Intro.tsx). */
   --frame-bottom: 0px;
-  --frame-r: clamp(0px, calc(var(--safe-bottom) * 100), 50px);
 }
 
 /* Elements play their entrance after --d. */
@@ -418,7 +417,7 @@ button.section-title { background: none; }
 .intro-page {
   position: absolute; left: 0; right: 0; top: var(--safe-top); bottom: 0;
   display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 0 0 var(--frame-r) var(--frame-r);
+  border-radius: 0 0 var(--frame-r, 0) var(--frame-r, 0);
 }
 .intro-copy { position: relative; z-index: 1; padding: calc(var(--frame-y) + 7vh) var(--frame-x) 0; text-align: center; }
 .intro-hi { font-family: var(--font-display); font-size: 34px; color: var(--text); letter-spacing: 0.02em; }
